@@ -103,8 +103,11 @@ def build_all() -> dict[str, Any]:
       <label class="btn sec" style="cursor:pointer">Upload .bib / .txt<input type="file" accept=".bib,.txt" style="display:none" onchange="loadBibFile(event)"/></label>
       <button class="btn sec" onclick="loadSample()">Load Mixed Sample (Real + Fake)</button>
       <button class="btn sec" onclick="exportReport()">Export Audit JSON</button>
+      <button class="btn sec" onclick="downloadCardPNG()">Download PNG Card</button>
+      <button class="btn sec" onclick="downloadCardSVG()">Download SVG Card</button>
     </div>
     <textarea id="refInput" rows="7" placeholder="Paste BibTeX entries or one citation/DOI per line..."></textarea>
+    <div id="cardBox" style="margin-top:12px"></div>
     <div id="verifyOut" style="margin-top:14px"></div>
   </section>
 
@@ -186,6 +189,37 @@ async function runVerify(){{
       const c = x.verdict.startsWith('verified')||x.verdict.startsWith('title_verified') ? '#34d399' : (x.verdict.includes('hallucination')?'#f87171':'#fbbf24');
       return `<tr><td><strong style="color:${{c}}">${{x.verdict}}</strong></td><td><code>${{x.doi||'-'}}</code></td><td>${{x.claimedTitle}} (${{x.claimedYear||'-'}})</td><td>${{x.canonicalTitle}} (${{x.canonicalYear||'-'}})</td></tr>`;
     }}).join('') + '</tbody></table>';
+  renderSummaryCard();
+}}
+function renderSummaryCard(){{
+  const total = lastAudit.length;
+  const matched = lastAudit.filter(x=>x.verdict==='verified_doi_match'||x.verdict==='title_verified_missing_doi').length;
+  const notFound = lastAudit.filter(x=>x.verdict==='doi_not_found_hallucination_risk'||x.verdict==='unverified_not_found').length;
+  const mismatch = lastAudit.filter(x=>x.verdict==='title_year_mismatch_suspect').length;
+  const ts = new Date().toISOString().slice(0,16).replace('T',' ') + ' UTC';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220" style="max-width:600px;width:100%;height:auto;border-radius:12px;border:1px solid #293752">
+    <defs><linearGradient id="ccBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#0b1120"/></linearGradient></defs>
+    <rect width="600" height="220" rx="12" fill="url(#ccBg)"/>
+    <text x="24" y="34" fill="#38bdf8" font-size="13" font-weight="700" font-family="system-ui,sans-serif">CITECHECK · PUBLIC REGISTRY LOOKUP SUMMARY</text>
+    <text x="24" y="64" fill="#ffffff" font-size="22" font-weight="700" font-family="system-ui,sans-serif">${{total}} Reference(s) Checked · ${{ts}}</text>
+    <rect x="24" y="84" width="172" height="72" rx="8" fill="#0b1120cc" stroke="#22c55e"/><text x="36" y="114" fill="#34d399" font-size="24" font-weight="700" font-family="system-ui,sans-serif">${{matched}}</text><text x="36" y="138" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">Matched in Registry</text>
+    <rect x="214" y="84" width="172" height="72" rx="8" fill="#0b1120cc" stroke="#f59e0b"/><text x="226" y="114" fill="#fbbf24" font-size="24" font-weight="700" font-family="system-ui,sans-serif">${{mismatch}}</text><text x="226" y="138" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">Title/Year Mismatch</text>
+    <rect x="404" y="84" width="172" height="72" rx="8" fill="#0b1120cc" stroke="#ef4444"/><text x="416" y="114" fill="#f87171" font-size="24" font-weight="700" font-family="system-ui,sans-serif">${{notFound}}</text><text x="416" y="138" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">Not Found in Index</text>
+    <text x="24" y="182" fill="#93a4bd" font-size="11" font-family="system-ui,sans-serif">Auxiliary lookup via public Crossref/OpenAlex metadata only; not an academic misconduct determination.</text>
+    <text x="24" y="202" fill="#64748b" font-size="11" font-family="system-ui,sans-serif">100% browser-local (zero server upload) · shuteng8787-sudo.github.io/citecheck</text>
+  </svg>`;
+  window._lastCiteCardSvg = svg;
+  document.getElementById('cardBox').innerHTML = svg;
+}}
+function downloadCardSVG(){{
+  if(!window._lastCiteCardSvg) return;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([window._lastCiteCardSvg],{{type:'image/svg+xml;charset=utf-8'}})); a.download='citecheck-lookup-card.svg'; a.click();
+}}
+function downloadCardPNG(){{
+  if(!window._lastCiteCardSvg) return;
+  const img=new Image(), url=URL.createObjectURL(new Blob([window._lastCiteCardSvg],{{type:'image/svg+xml;charset=utf-8'}}));
+  img.onload=()=>{{ const c=document.createElement('canvas'); c.width=1200; c.height=440; const ctx=c.getContext('2d'); ctx.scale(2,2); ctx.drawImage(img,0,0); URL.revokeObjectURL(url); const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='citecheck-lookup-card.png'; a.click(); }};
+  img.src=url;
 }}
 function exportReport(){{
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(lastAudit,null,2)],{{type:'application/json'}})); a.download='citecheck_audit.json'; a.click();
