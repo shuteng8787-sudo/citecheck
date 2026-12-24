@@ -1,0 +1,470 @@
+{
+  "schema_version": "citecheck-v1",
+  "generated_at": "2026-12-24T09:37:22Z",
+  "date_cst": "2026-12-24",
+  "summary": {
+    "date_cst": "2026-12-24",
+    "generated_at": "2026-12-24T09:37:22Z",
+    "benchmark_refs": 20,
+    "verified_refs": 14,
+    "fake_dois_caught": 3,
+    "tampered_caught": 3,
+    "network_errors": 0,
+    "benchmark_accuracy_pct": 100.0
+  },
+  "disclaimer": "Auxiliary reference verification using public Crossref/OpenAlex/PubMed metadata. Authors remain solely responsible for academic integrity and citation accuracy.",
+  "cases": [
+    {
+      "cite_key": "lecun2015",
+      "claimed_doi": "10.1038/nature14539",
+      "claimed_title": "Deep learning",
+      "claimed_year": 2015,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1038/nature14539",
+        "title": "Deep learning",
+        "year": 2015,
+        "authors": [
+          "LeCun",
+          "Bengio",
+          "Hinton"
+        ],
+        "container": "Nature"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "silver2016",
+      "claimed_doi": "10.1038/nature16961",
+      "claimed_title": "Mastering the game of Go with deep neural networks and tree search",
+      "claimed_year": 2016,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1038/nature16961",
+        "title": "Mastering the game of Go with deep neural networks and tree search",
+        "year": 2016,
+        "authors": [
+          "Silver",
+          "Huang",
+          "Maddison",
+          "Guez",
+          "Sifre",
+          "van den Driessche"
+        ],
+        "container": "Nature"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "jumper2021",
+      "claimed_doi": "10.1038/s41586-021-03819-2",
+      "claimed_title": "Highly accurate protein structure prediction with AlphaFold",
+      "claimed_year": 2021,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1038/s41586-021-03819-2",
+        "title": "Highly accurate protein structure prediction with AlphaFold",
+        "year": 2021,
+        "authors": [
+          "Jumper",
+          "Evans",
+          "Pritzel",
+          "Green",
+          "Figurnov",
+          "Ronneberger"
+        ],
+        "container": "Nature"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "he2016",
+      "claimed_doi": "10.1109/CVPR.2016.90",
+      "claimed_title": "Deep Residual Learning for Image Recognition",
+      "claimed_year": 2016,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1109/cvpr.2016.90",
+        "title": "Deep Residual Learning for Image Recognition",
+        "year": 2016,
+        "authors": [
+          "He",
+          "Zhang",
+          "Ren",
+          "Sun"
+        ],
+        "container": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "krizhevsky2017",
+      "claimed_doi": "10.1145/3065386",
+      "claimed_title": "ImageNet classification with deep convolutional neural networks",
+      "claimed_year": 2017,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1145/3065386",
+        "title": "ImageNet classification with deep convolutional neural networks",
+        "year": 2017,
+        "authors": [
+          "Krizhevsky",
+          "Sutskever",
+          "Hinton"
+        ],
+        "container": "Communications of the ACM"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "hochreiter1997",
+      "claimed_doi": "10.1162/neco.1997.9.8.1735",
+      "claimed_title": "Long Short-Term Memory",
+      "claimed_year": 1997,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1162/neco.1997.9.8.1735",
+        "title": "Long Short-Term Memory",
+        "year": 1997,
+        "authors": [
+          "Hochreiter",
+          "Schmidhuber"
+        ],
+        "container": "Neural Computation"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "doudna2014",
+      "claimed_doi": "10.1126/science.1258096",
+      "claimed_title": "The new frontier of genome engineering with CRISPR-Cas9",
+      "claimed_year": 2014,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1126/science.1258096",
+        "title": "The new frontier of genome engineering with CRISPR-Cas9",
+        "year": 2014,
+        "authors": [
+          "Doudna",
+          "Charpentier"
+        ],
+        "container": "Science"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "harris2020",
+      "claimed_doi": "10.1038/s41586-020-2649-2",
+      "claimed_title": "Array programming with NumPy",
+      "claimed_year": 2020,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1038/s41586-020-2649-2",
+        "title": "Array programming with NumPy",
+        "year": 2020,
+        "authors": [
+          "Harris",
+          "Millman",
+          "van der Walt",
+          "Gommers",
+          "Virtanen",
+          "Cournapeau"
+        ],
+        "container": "Nature"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "virtanen2020",
+      "claimed_doi": "10.1038/s41592-019-0686-2",
+      "claimed_title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+      "claimed_year": 2020,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1038/s41592-019-0686-2",
+        "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+        "year": 2020,
+        "authors": [
+          "Virtanen",
+          "Gommers",
+          "Oliphant",
+          "Haberland",
+          "Reddy",
+          "Cournapeau"
+        ],
+        "container": "Nature Methods"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "watson1953",
+      "claimed_doi": "10.1038/171737a0",
+      "claimed_title": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+      "claimed_year": 1953,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1038/171737a0",
+        "title": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+        "year": 1953,
+        "authors": [
+          "WATSON",
+          "CRICK"
+        ],
+        "container": "Nature"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "shannon1948",
+      "claimed_doi": "10.1002/j.1538-7305.1948.tb01338.x",
+      "claimed_title": "A Mathematical Theory of Communication",
+      "claimed_year": 1948,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+        "title": "A Mathematical Theory of Communication",
+        "year": 1948,
+        "authors": [
+          "Shannon"
+        ],
+        "container": "Bell System Technical Journal"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "turing1950",
+      "claimed_doi": "10.1093/mind/LIX.236.433",
+      "claimed_title": "Computing Machinery and Intelligence",
+      "claimed_year": 1950,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1093/mind/lix.236.433",
+        "title": "I.—COMPUTING MACHINERY AND INTELLIGENCE",
+        "year": 1950,
+        "authors": [
+          "TURING"
+        ],
+        "container": "Mind"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "breiman2001",
+      "claimed_doi": "10.1023/A:1010933404324",
+      "claimed_title": "Random Forests",
+      "claimed_year": 2001,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1023/a:1010933404324",
+        "title": "Random Forests",
+        "year": 2001,
+        "authors": [
+          "Breiman"
+        ],
+        "container": "Machine Learning"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "cortes1995",
+      "claimed_doi": "10.1007/BF00994018",
+      "claimed_title": "Support-vector networks",
+      "claimed_year": 1995,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1007/bf00994018",
+        "title": "Support-vector networks",
+        "year": 1995,
+        "authors": [
+          "Cortes",
+          "Vapnik"
+        ],
+        "container": "Machine Learning"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "expected": "verified_doi_match",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "synth_fake_1",
+      "claimed_doi": "10.1038/s41586-025-99991-z",
+      "claimed_title": "Quantum Attention Scaling in Biological Neural Graphs",
+      "claimed_year": 2025,
+      "verdict": "doi_not_found_hallucination_risk",
+      "title_similarity": 0.0,
+      "year_match": false,
+      "canonical": null,
+      "reason": "DOI returned 404 on both Crossref and OpenAlex (high AI-hallucination risk).",
+      "expected": "doi_not_found_hallucination_risk",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "synth_fake_2",
+      "claimed_doi": "10.1126/science.zzz998877",
+      "claimed_title": "Zero-Shot Thermoelectric Superconductivity via Recursive Diffusion",
+      "claimed_year": 2024,
+      "verdict": "doi_not_found_hallucination_risk",
+      "title_similarity": 0.0,
+      "year_match": false,
+      "canonical": null,
+      "reason": "DOI returned 404 on both Crossref and OpenAlex (high AI-hallucination risk).",
+      "expected": "doi_not_found_hallucination_risk",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "synth_fake_3",
+      "claimed_doi": "10.1145/9999999.9999998",
+      "claimed_title": "Autonomous Compiler Proof Synthesis for Non-Deterministic Kernels",
+      "claimed_year": 2025,
+      "verdict": "doi_not_found_hallucination_risk",
+      "title_similarity": 0.0,
+      "year_match": false,
+      "canonical": null,
+      "reason": "DOI returned 404 on both Crossref and OpenAlex (high AI-hallucination risk).",
+      "expected": "doi_not_found_hallucination_risk",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "synth_tamper_1",
+      "claimed_doi": "10.1038/nature14539",
+      "claimed_title": "Federated Reinforcement Learning for Maritime Supply Chains",
+      "claimed_year": 2023,
+      "verdict": "title_year_mismatch_suspect",
+      "title_similarity": 0.143,
+      "year_match": false,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1038/nature14539",
+        "title": "Deep learning",
+        "year": 2015,
+        "authors": [
+          "LeCun",
+          "Bengio",
+          "Hinton"
+        ],
+        "container": "Nature"
+      },
+      "reason": "DOI resolves to 'Deep learning' (2015); similarity=0.143, year_ok=False.",
+      "expected": "title_year_mismatch_suspect",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "synth_tamper_2",
+      "claimed_doi": "10.1038/s41586-021-03819-2",
+      "claimed_title": "Highly accurate protein structure prediction with AlphaFold",
+      "claimed_year": 2016,
+      "verdict": "title_year_mismatch_suspect",
+      "title_similarity": 1.0,
+      "year_match": false,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1038/s41586-021-03819-2",
+        "title": "Highly accurate protein structure prediction with AlphaFold",
+        "year": 2021,
+        "authors": [
+          "Jumper",
+          "Evans",
+          "Pritzel",
+          "Green",
+          "Figurnov",
+          "Ronneberger"
+        ],
+        "container": "Nature"
+      },
+      "reason": "DOI resolves to 'Highly accurate protein structure prediction with AlphaFold' (2021); similarity=1.0, year_ok=False.",
+      "expected": "title_year_mismatch_suspect",
+      "matched_expected": true
+    },
+    {
+      "cite_key": "synth_tamper_3",
+      "claimed_doi": "10.1038/171737a0",
+      "claimed_title": "Graph Neural Operators for Climate Tipping Points",
+      "claimed_year": 2024,
+      "verdict": "title_year_mismatch_suspect",
+      "title_similarity": 0.0,
+      "year_match": false,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1038/171737a0",
+        "title": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+        "year": 1953,
+        "authors": [
+          "WATSON",
+          "CRICK"
+        ],
+        "container": "Nature"
+      },
+      "reason": "DOI resolves to 'Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid' (1953); similarity=0.0, year_ok=False.",
+      "expected": "title_year_mismatch_suspect",
+      "matched_expected": true
+    }
+  ]
+}

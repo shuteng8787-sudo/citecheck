@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CiteCheck — Free AI Hallucinated Citation &amp; Real DOI Verifier</title>
+<meta name="description" content="Zero-login browser-local BibTeX and DOI reference verifier checking Crossref and OpenAlex to catch AI-fabricated citations and title/year tampering." />
+<meta property="og:title" content="CiteCheck — Deterministic AI Citation &amp; DOI Verifier" />
+<meta property="og:description" content="Catch fabricated DOIs and altered titles in 10 seconds directly against Crossref &amp; OpenAlex public registries." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://shuteng8787-sudo.github.io/citecheck/" />
+<style>
+  :root{--bg:#0b1120;--card:#151f32;--border:#293752;--text:#e5edf7;--muted:#93a4bd;--accent:#38bdf8;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  .hero{background:linear-gradient(135deg,#0c4a6e,#0b1120);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}
+  h1{margin:0 0 8px;font-size:1.75rem} .muted{color:var(--muted);font-size:0.9rem}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}
+  .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+  .kpi{background:#0b1120aa;border:1px solid var(--border);border-radius:10px;padding:12px}
+  .kpi strong{display:block;font-size:1.5rem;color:#fff}
+  textarea{width:100%;background:#070d19;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:0.84rem}
+  .btn{background:#0284c7;color:#fff;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:0.9rem}
+  .btn.sec{background:transparent;border:1px solid var(--border);color:var(--text)}
+  table{width:100%;border-collapse:collapse;font-size:0.84rem} th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:#cbd5e1} code{color:#bae6fd} footer{margin-top:28px;color:var(--muted);font-size:0.82rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>CiteCheck (#26) — Deterministic DOI &amp; AI Hallucination Verifier</h1>
+    <p class="muted">Paste BibTeX or raw references below. Runs 100% directly from your browser against public Crossref &amp; OpenAlex APIs — zero login, zero server upload, zero LLM guesswork.</p>
+    <div class="kpi-row">
+      <div class="kpi"><strong>20</strong><span class="muted">Daily Benchmark Refs</span></div>
+      <div class="kpi"><strong>14</strong><span class="muted">Real DOIs Verified</span></div>
+      <div class="kpi"><strong>3 + 3</strong><span class="muted">Fake / Tampered Caught</span></div>
+      <div class="kpi"><strong>100.0%</strong><span class="muted">Detection Accuracy</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Live Browser Reference Checker (Crossref + OpenAlex)</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn" onclick="runVerify()">Verify Citations Now</button>
+      <label class="btn sec" style="cursor:pointer">Upload .bib / .txt<input type="file" accept=".bib,.txt" style="display:none" onchange="loadBibFile(event)"/></label>
+      <button class="btn sec" onclick="loadSample()">Load Mixed Sample (Real + Fake)</button>
+      <button class="btn sec" onclick="exportReport()">Export Audit JSON</button>
+    </div>
+    <textarea id="refInput" rows="7" placeholder="Paste BibTeX entries or one citation/DOI per line..."></textarea>
+    <div id="verifyOut" style="margin-top:14px"></div>
+  </section>
+
+  <section class="card">
+    <h2>Daily Open-Science Verification Benchmark (2026-12-24)</h2>
+    <p class="muted">Automated daily proof that CiteCheck resolves authentic landmark DOIs while catching synthetic AI-fabricated DOIs and tampered titles/years. JSON: <a href="data/citecheck_latest.json" style="color:var(--accent)">data/citecheck_latest.json</a></p>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Key</th><th>Claimed DOI</th><th>Claimed Title</th><th>Verdict</th><th>Canonical Registry Record</th></tr></thead>
+      <tbody><tr><td><code>lecun2015</code></td><td><code>10.1038/nature14539</code></td><td>Deep learning</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>Deep learning (2015)</td></tr>
+<tr><td><code>silver2016</code></td><td><code>10.1038/nature16961</code></td><td>Mastering the game of Go with deep neural networks and tree sear</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>Mastering the game of Go with deep neural networks and t (2016)</td></tr>
+<tr><td><code>jumper2021</code></td><td><code>10.1038/s41586-021-03819-2</code></td><td>Highly accurate protein structure prediction with AlphaFold</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>Highly accurate protein structure prediction with AlphaF (2021)</td></tr>
+<tr><td><code>he2016</code></td><td><code>10.1109/CVPR.2016.90</code></td><td>Deep Residual Learning for Image Recognition</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>Deep Residual Learning for Image Recognition (2016)</td></tr>
+<tr><td><code>krizhevsky2017</code></td><td><code>10.1145/3065386</code></td><td>ImageNet classification with deep convolutional neural networks</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>ImageNet classification with deep convolutional neural n (2017)</td></tr>
+<tr><td><code>hochreiter1997</code></td><td><code>10.1162/neco.1997.9.8.1735</code></td><td>Long Short-Term Memory</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>Long Short-Term Memory (1997)</td></tr>
+<tr><td><code>doudna2014</code></td><td><code>10.1126/science.1258096</code></td><td>The new frontier of genome engineering with CRISPR-Cas9</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>The new frontier of genome engineering with CRISPR-Cas9 (2014)</td></tr>
+<tr><td><code>harris2020</code></td><td><code>10.1038/s41586-020-2649-2</code></td><td>Array programming with NumPy</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>Array programming with NumPy (2020)</td></tr>
+<tr><td><code>virtanen2020</code></td><td><code>10.1038/s41592-019-0686-2</code></td><td>SciPy 1.0: fundamental algorithms for scientific computing in Py</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>SciPy 1.0: fundamental algorithms for scientific computi (2020)</td></tr>
+<tr><td><code>watson1953</code></td><td><code>10.1038/171737a0</code></td><td>Molecular Structure of Nucleic Acids: A Structure for Deoxyribos</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>Molecular Structure of Nucleic Acids: A Structure for De (1953)</td></tr>
+<tr><td><code>shannon1948</code></td><td><code>10.1002/j.1538-7305.1948.tb01338.x</code></td><td>A Mathematical Theory of Communication</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>A Mathematical Theory of Communication (1948)</td></tr>
+<tr><td><code>turing1950</code></td><td><code>10.1093/mind/LIX.236.433</code></td><td>Computing Machinery and Intelligence</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>I.—COMPUTING MACHINERY AND INTELLIGENCE (1950)</td></tr>
+<tr><td><code>breiman2001</code></td><td><code>10.1023/A:1010933404324</code></td><td>Random Forests</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>Random Forests (2001)</td></tr>
+<tr><td><code>cortes1995</code></td><td><code>10.1007/BF00994018</code></td><td>Support-vector networks</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>Support-vector networks (1995)</td></tr>
+<tr><td><code>synth_fake_1</code></td><td><code>10.1038/s41586-025-99991-z</code></td><td>Quantum Attention Scaling in Biological Neural Graphs</td><td><span style='color:#f87171;font-weight:600'>doi_not_found_hallucination_risk</span></td><td>- (-)</td></tr>
+<tr><td><code>synth_fake_2</code></td><td><code>10.1126/science.zzz998877</code></td><td>Zero-Shot Thermoelectric Superconductivity via Recursive Diffusi</td><td><span style='color:#f87171;font-weight:600'>doi_not_found_hallucination_risk</span></td><td>- (-)</td></tr>
+<tr><td><code>synth_fake_3</code></td><td><code>10.1145/9999999.9999998</code></td><td>Autonomous Compiler Proof Synthesis for Non-Deterministic Kernel</td><td><span style='color:#f87171;font-weight:600'>doi_not_found_hallucination_risk</span></td><td>- (-)</td></tr>
+<tr><td><code>synth_tamper_1</code></td><td><code>10.1038/nature14539</code></td><td>Federated Reinforcement Learning for Maritime Supply Chains</td><td><span style='color:#fbbf24;font-weight:600'>title_year_mismatch_suspect</span></td><td>Deep learning (2015)</td></tr>
+<tr><td><code>synth_tamper_2</code></td><td><code>10.1038/s41586-021-03819-2</code></td><td>Highly accurate protein structure prediction with AlphaFold</td><td><span style='color:#fbbf24;font-weight:600'>title_year_mismatch_suspect</span></td><td>Highly accurate protein structure prediction with AlphaF (2021)</td></tr>
+<tr><td><code>synth_tamper_3</code></td><td><code>10.1038/171737a0</code></td><td>Graph Neural Operators for Climate Tipping Points</td><td><span style='color:#fbbf24;font-weight:600'>title_year_mismatch_suspect</span></td><td>Molecular Structure of Nucleic Acids: A Structure for De (1953)</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>CLI &amp; Agent MCP Primitive</h2>
+    <pre style="background:#070d19;padding:12px;border-radius:8px;overflow-x:auto;font-size:0.84rem"><code>python citecheck/cli.py --doi 10.1038/nature14539
+python citecheck/cli.py --file references.bib --json
+python citecheck/mcp_server.py   # Stdio JSON-RPC 2.0 MCP tools</code></pre>
+  </section>
+
+  <footer>CiteCheck — Independent Layer-1 Open-Data Sandbox · Built 2026-12-24 09:37 UTC · Auxiliary reference verification using public Crossref/OpenAlex/PubMed metadata; authors remain solely responsible for academic integrity and citation accuracy. MIT License.</footer>
+</div>
+<script>
+const DOI_RE = /\b(10\.\d{4,9}\/[^\s,;"'<>}\]]+)/i;
+let lastAudit = [];
+function normTokens(t){ return new Set((t||'').toLowerCase().match(/[a-z0-9]{2,}/g)||[]); }
+function sim(a,b){ const sa=normTokens(a),sb=normTokens(b); if(!sa.size||!sb.size) return 0; let n=0; sa.forEach(x=>{if(sb.has(x))n++;}); return Math.round((n/(sa.size+sb.size-n))*1000)/1000; }
+function loadBibFile(ev){ const f=ev.target.files?.[0]; if(!f)return; f.text().then(t=>{document.getElementById('refInput').value=t;}); }
+function loadSample(){
+  document.getElementById('refInput').value =
+`LeCun et al. (2015). "Deep learning." Nature. https://doi.org/10.1038/nature14539
+Chen et al. (2025). "Quantum Attention Scaling in Biological Graphs." https://doi.org/10.1038/s41586-025-99991-z
+Smith et al. (2023). "Federated RL for Maritime Shipping." https://doi.org/10.1038/nature14539`;
+}
+async function verifyOne(line){
+  const dm = line.match(DOI_RE);
+  const doi = dm ? dm[1].replace(/[.,;)\]}]+$/,'') : '';
+  const ym = line.match(/\b(19\d{2}|20[0-3]\d)\b/);
+  const qm = line.match(/["“]([^"”]{6,240})["”]/);
+  const claimedTitle = qm ? qm[1] : line.replace(DOI_RE,'').trim().slice(0,140);
+  const claimedYear = ym ? parseInt(ym[1],10) : null;
+  if(doi){
+    try{
+      const r = await fetch('https://api.crossref.org/works/' + encodeURIComponent(doi));
+      if(r.ok){
+        const d = await r.json(); const m = d.message || {};
+        const cTitle = Array.isArray(m.title)?m.title[0]:(m.title||'');
+        const cYear = (m['published-print']||m['published-online']||m.issued||{})['date-parts']?.[0]?.[0] || null;
+        const score = claimedTitle ? sim(claimedTitle, cTitle) : 1;
+        const yrOk = !claimedYear || !cYear || Math.abs(claimedYear-cYear)<=1;
+        const verdict = (claimedTitle && (score<0.45 || !yrOk)) ? 'title_year_mismatch_suspect' : 'verified_doi_match';
+        return {doi, claimedTitle, claimedYear, verdict, score, canonicalTitle: cTitle, canonicalYear: cYear};
+      }
+      if(r.status===404){
+        return {doi, claimedTitle, claimedYear, verdict:'doi_not_found_hallucination_risk', score:0, canonicalTitle:'404 Not Found in Crossref', canonicalYear:null};
+      }
+    }catch(e){}
+  }
+  try{
+    const r2 = await fetch('https://api.openalex.org/works?per-page=1&search=' + encodeURIComponent(claimedTitle));
+    if(r2.ok){
+      const d2 = await r2.json(); const w = (d2.results||[])[0];
+      if(w){
+        const sc = sim(claimedTitle, w.title||'');
+        if(sc>=0.55) return {doi:w.doi||'', claimedTitle, claimedYear, verdict:'title_verified_missing_doi', score:sc, canonicalTitle:w.title, canonicalYear:w.publication_year};
+      }
+    }
+  }catch(e){}
+  return {doi, claimedTitle, claimedYear, verdict:'unverified_not_found', score:0, canonicalTitle:'No match', canonicalYear:null};
+}
+async function runVerify(){
+  const lines = (document.getElementById('refInput').value||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(0,25);
+  const out = document.getElementById('verifyOut');
+  if(!lines.length){ out.innerHTML='<p class="muted">Paste at least one reference or DOI.</p>'; return; }
+  out.innerHTML='<p class="muted">Querying Crossref &amp; OpenAlex directly from your browser...</p>';
+  lastAudit = [];
+  for(const ln of lines){ lastAudit.push(await verifyOne(ln)); }
+  out.innerHTML = '<table><thead><tr><th>Verdict</th><th>DOI</th><th>Claimed</th><th>Canonical Registry Match</th></tr></thead><tbody>' +
+    lastAudit.map(x=>{
+      const c = x.verdict.startsWith('verified')||x.verdict.startsWith('title_verified') ? '#34d399' : (x.verdict.includes('hallucination')?'#f87171':'#fbbf24');
+      return `<tr><td><strong style="color:${c}">${x.verdict}</strong></td><td><code>${x.doi||'-'}</code></td><td>${x.claimedTitle} (${x.claimedYear||'-'})</td><td>${x.canonicalTitle} (${x.canonicalYear||'-'})</td></tr>`;
+    }).join('') + '</tbody></table>';
+}
+function exportReport(){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(lastAudit,null,2)],{type:'application/json'})); a.download='citecheck_audit.json'; a.click();
+}
+loadSample();
+</script>
+</body>
+</html>
