@@ -1,10 +1,10 @@
 {
   "schema_version": "citecheck-v1",
-  "generated_at": "2026-12-24T09:37:22Z",
-  "date_cst": "2026-12-24",
+  "generated_at": "2026-12-24T17:07:47Z",
+  "date_cst": "2026-12-25",
   "summary": {
-    "date_cst": "2026-12-24",
-    "generated_at": "2026-12-24T09:37:22Z",
+    "date_cst": "2026-12-25",
+    "generated_at": "2026-12-24T17:07:47Z",
     "benchmark_refs": 20,
     "verified_refs": 14,
     "fake_dois_caught": 3,

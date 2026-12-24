@@ -8,5 +8,15 @@
     "tampered_caught": 3,
     "network_errors": 0,
     "benchmark_accuracy_pct": 100.0
+  },
+  {
+    "date_cst": "2026-12-25",
+    "generated_at": "2026-12-24T17:07:47Z",
+    "benchmark_refs": 20,
+    "verified_refs": 14,
+    "fake_dois_caught": 3,
+    "tampered_caught": 3,
+    "network_errors": 0,
+    "benchmark_accuracy_pct": 100.0
   }
 ]
