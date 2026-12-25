@@ -1,16 +1,20 @@
 {
   "schema_version": "citecheck-v1",
-  "generated_at": "2026-12-24T17:07:47Z",
-  "date_cst": "2026-12-25",
+  "generated_at": "2026-12-25T17:08:27Z",
+  "date_cst": "2026-12-26",
   "summary": {
-    "date_cst": "2026-12-25",
-    "generated_at": "2026-12-24T17:07:47Z",
+    "date_cst": "2026-12-26",
+    "generated_at": "2026-12-25T17:08:27Z",
     "benchmark_refs": 20,
     "verified_refs": 14,
     "fake_dois_caught": 3,
     "tampered_caught": 3,
     "network_errors": 0,
-    "benchmark_accuracy_pct": 100.0
+    "benchmark_accuracy_pct": 100.0,
+    "live_sampled_refs": 5,
+    "live_verified_refs": 5,
+    "total_refs_checked": 25,
+    "live_sample_source": "openalex_recent_doi_works"
   },
   "disclaimer": "Auxiliary reference verification using public Crossref/OpenAlex/PubMed metadata. Authors remain solely responsible for academic integrity and citation accuracy.",
   "cases": [
@@ -465,6 +469,130 @@
       "reason": "DOI resolves to 'Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid' (1953); similarity=0.0, year_ok=False.",
       "expected": "title_year_mismatch_suspect",
       "matched_expected": true
+    }
+  ],
+  "live_samples": [
+    {
+      "cite_key": "live_20261226_1",
+      "claimed_doi": "10.2166/ws.2026.236",
+      "claimed_title": "Heavy metals in urban tap water of Chittagong City Corporation: levels, sources, and human health risk assessment",
+      "claimed_year": 2026,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.2166/ws.2026.236",
+        "title": "Heavy metals in urban tap water of Chittagong City Corporation: levels, sources, and human health risk assessment",
+        "year": 2026,
+        "authors": [
+          "Rahman",
+          "Rahman Zuthi",
+          "Khan",
+          "Rahman",
+          "Zubair",
+          "Basak"
+        ],
+        "container": "Water Supply"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "source_type": "article"
+    },
+    {
+      "cite_key": "live_20261226_2",
+      "claimed_doi": "10.37758/jat.88i3.357",
+      "claimed_title": "Optimizing The Role Of School Public Relations In Addressing Hate Speech And Building A Positive Image",
+      "claimed_year": 2026,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.37758/jat.88i3.357",
+        "title": "Optimizing The Role Of School Public Relations In Addressing Hate Speech And Building A Positive Image",
+        "year": 2026,
+        "authors": [
+          "Rahman",
+          "Unzilah Khomairohtusshiyamah",
+          "Hikmah",
+          "Najiburrahman",
+          "Baharun"
+        ],
+        "container": "Jurnal At-Tarbiyat: Jurnal Pendidikan Islam"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "source_type": "article"
+    },
+    {
+      "cite_key": "live_20261226_3",
+      "claimed_doi": "10.29245/2578-2959/2025/3.1353",
+      "claimed_title": "Fabrication or Fact? Navigating Ethical and Clinical Challenges in Diagnosing Factitious Disorder",
+      "claimed_year": 2026,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.29245/2578-2959/2025/3.1353",
+        "title": "Fabrication or Fact? Navigating Ethical and Clinical Challenges in Diagnosing Factitious Disorder",
+        "year": 2026,
+        "authors": [
+          "Dane Fraga",
+          "Johnson-Harwitz",
+          "Badalov",
+          "Shobassy"
+        ],
+        "container": "Journal of Mental Health &amp; Clinical Psychology"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "source_type": "article"
+    },
+    {
+      "cite_key": "live_20261226_4",
+      "claimed_doi": "10.6007/ijarped/v15-i1/27435",
+      "claimed_title": "Benchmarking Unstructured Community Service Against the National SULAM Framework: A Case Study of Soft Skill Deficiencies in Private Higher Education",
+      "claimed_year": 2026,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.6007/ijarped/v15-i1/27435",
+        "title": "Benchmarking Unstructured Community Service Against the National SULAM Framework: A Case Study of Soft Skill Deficiencies in Private Higher Education",
+        "year": 2026,
+        "authors": [
+          "Abd Karim",
+          "Muhiddin",
+          "Badrul Hisham",
+          "Saro",
+          "Syaiful Anuar"
+        ],
+        "container": "International Journal of Academic Research in Progressive Education and Development"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "source_type": "article"
+    },
+    {
+      "cite_key": "live_20261226_5",
+      "claimed_doi": "10.63056/acad.004.04.1421",
+      "claimed_title": "Performance Outcomes of a Tailored Strength and Mobility Training Intervention in Regular Gym Trainees",
+      "claimed_year": 2026,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.63056/acad.004.04.1421",
+        "title": "Performance Outcomes of a Tailored Strength and Mobility Training Intervention in Regular Gym Trainees",
+        "year": 2026,
+        "authors": [
+          "Abdin",
+          "Gillani"
+        ],
+        "container": "ACADEMIA International Journal for Social Sciences"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "source_type": "article"
     }
   ]
 }

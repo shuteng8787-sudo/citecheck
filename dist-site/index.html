@@ -32,8 +32,8 @@
     <h1>CiteCheck (#26) — Deterministic DOI &amp; AI Hallucination Verifier</h1>
     <p class="muted">Paste BibTeX or raw references below. Runs 100% directly from your browser against public Crossref &amp; OpenAlex APIs — zero login, zero server upload, zero LLM guesswork.</p>
     <div class="kpi-row">
-      <div class="kpi"><strong>20</strong><span class="muted">Daily Benchmark Refs</span></div>
-      <div class="kpi"><strong>14</strong><span class="muted">Real DOIs Verified</span></div>
+      <div class="kpi"><strong>20 + 5</strong><span class="muted">Benchmark + Live Sample</span></div>
+      <div class="kpi"><strong>14 + 5</strong><span class="muted">Real DOIs Verified</span></div>
       <div class="kpi"><strong>3 + 3</strong><span class="muted">Fake / Tampered Caught</span></div>
       <div class="kpi"><strong>100.0%</strong><span class="muted">Detection Accuracy</span></div>
     </div>
@@ -55,7 +55,7 @@
   </section>
 
   <section class="card">
-    <h2>Daily Open-Science Verification Benchmark (2026-12-25)</h2>
+    <h2>Daily Open-Science Verification Benchmark (2026-12-26)</h2>
     <p class="muted">Automated daily proof that CiteCheck resolves authentic landmark DOIs while catching synthetic AI-fabricated DOIs and tampered titles/years. JSON: <a href="data/citecheck_latest.json" style="color:var(--accent)">data/citecheck_latest.json</a></p>
     <div style="overflow-x:auto">
       <table><thead><tr><th>Key</th><th>Claimed DOI</th><th>Claimed Title</th><th>Verdict</th><th>Canonical Registry Record</th></tr></thead>
@@ -83,13 +83,26 @@
   </section>
 
   <section class="card">
+    <h2>Daily Live Recent-Works Sample (5/5 Cross-Checked)</h2>
+    <p class="muted">Freshly published English articles/preprints dynamically sampled daily from OpenAlex and cross-checked against Crossref/OpenAlex registries.</p>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Key</th><th>DOI</th><th>Title</th><th>Verdict</th><th>Registry Match</th></tr></thead>
+      <tbody><tr><td><code>live_20261226_1</code></td><td><code>10.2166/ws.2026.236</code></td><td>Heavy metals in urban tap water of Chittagong City Corporation: </td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>crossref (2026)</td></tr>
+<tr><td><code>live_20261226_2</code></td><td><code>10.37758/jat.88i3.357</code></td><td>Optimizing The Role Of School Public Relations In Addressing Hat</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>crossref (2026)</td></tr>
+<tr><td><code>live_20261226_3</code></td><td><code>10.29245/2578-2959/2025/3.1353</code></td><td>Fabrication or Fact? Navigating Ethical and Clinical Challenges </td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>crossref (2026)</td></tr>
+<tr><td><code>live_20261226_4</code></td><td><code>10.6007/ijarped/v15-i1/27435</code></td><td>Benchmarking Unstructured Community Service Against the National</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>crossref (2026)</td></tr>
+<tr><td><code>live_20261226_5</code></td><td><code>10.63056/acad.004.04.1421</code></td><td>Performance Outcomes of a Tailored Strength and Mobility Trainin</td><td><span style='color:#34d399;font-weight:600'>verified_doi_match</span></td><td>crossref (2026)</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <section class="card">
     <h2>CLI &amp; Agent MCP Primitive</h2>
     <pre style="background:#070d19;padding:12px;border-radius:8px;overflow-x:auto;font-size:0.84rem"><code>python citecheck/cli.py --doi 10.1038/nature14539
 python citecheck/cli.py --file references.bib --json
 python citecheck/mcp_server.py   # Stdio JSON-RPC 2.0 MCP tools</code></pre>
   </section>
 
-  <footer>CiteCheck — Independent Layer-1 Open-Data Sandbox · Built 2026-12-24 17:07 UTC · Auxiliary reference verification using public Crossref/OpenAlex/PubMed metadata; authors remain solely responsible for academic integrity and citation accuracy. MIT License.</footer>
+  <footer>CiteCheck — Independent Layer-1 Open-Data Sandbox · Built 2026-12-25 17:08 UTC · Auxiliary reference verification using public Crossref/OpenAlex/PubMed metadata; authors remain solely responsible for academic integrity and citation accuracy. MIT License.</footer>
 </div>
 <script>
 const DOI_RE = /\b(10\.\d{4,9}\/[^\s,;"'<>}\]]+)/i;
