@@ -88,6 +88,33 @@ class TestCiteCheck(unittest.TestCase):
         body = json.loads(parsed["result"]["content"][0]["text"])
         self.assertEqual(body["references"][0]["doi"], "10.1038/nature14539")
 
+    def test_dual_track_live_sample_helper(self) -> None:
+        import collector
+
+        def fake_fetcher(url: str):
+            if "api.openalex.org/works?" in url:
+                return 200, {
+                    "results": [
+                        {
+                            "doi": "https://doi.org/10.1038/nature14539",
+                            "title": "Deep learning",
+                            "publication_year": 2015,
+                            "type": "article",
+                        },
+                        {
+                            "doi": "",
+                            "title": "Missing DOI should be skipped",
+                            "publication_year": 2026,
+                        },
+                    ]
+                }, ""
+            return 404, None, "HTTP 404"
+
+        samples = collector.fetch_recent_open_works(fetcher=fake_fetcher, limit=5, today_cst="2026-12-26")
+        self.assertEqual(len(samples), 1)
+        self.assertEqual(samples[0]["doi"], "10.1038/nature14539")
+        self.assertEqual(samples[0]["year"], 2015)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -8,7 +8,9 @@ proving live registry availability and deterministic hallucination detection acc
 from __future__ import annotations
 
 import json
+import re
 import sys
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -60,7 +62,53 @@ def shanghai_date_str(now_dt: datetime | None = None) -> str:
     return ref.astimezone(SHANGHAI_TZ).strftime("%Y-%m-%d")
 
 
-def run_benchmark(fetcher: Any = None, polite_delay_sec: float = 0.12) -> dict[str, Any]:
+def fetch_recent_open_works(
+    fetcher: Any = None,
+    limit: int = 5,
+    today_cst: str | None = None,
+) -> list[dict[str, Any]]:
+    """Sample recent public OpenAlex English articles/preprints with DOIs for daily live cross-checking."""
+    fn = fetcher or verifier._open_json
+    cutoff = today_cst or shanghai_date_str()
+    params = urllib.parse.urlencode(
+        {
+            "filter": f"has_doi:true,type:article|preprint,language:en,to_publication_date:{cutoff}",
+            "sort": "publication_date:desc",
+            "per-page": max(10, limit * 2),
+        }
+    )
+    code, data, _ = fn(f"https://api.openalex.org/works?{params}")
+    if code != 200 or not isinstance(data, dict):
+        return []
+
+    compact_day = cutoff.replace("-", "")
+    samples: list[dict[str, Any]] = []
+    seen_dois: set[str] = set()
+    for item in data.get("results") or []:
+        if not isinstance(item, dict):
+            continue
+        raw_doi = str(item.get("doi") or "").strip()
+        doi = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", raw_doi, flags=re.IGNORECASE).strip().lower()
+        title = str(item.get("title") or item.get("display_name") or "").strip()
+        year = item.get("publication_year")
+        if not doi or not title or doi in seen_dois:
+            continue
+        seen_dois.add(doi)
+        samples.append(
+            {
+                "cite_key": f"live_{compact_day}_{len(samples) + 1}",
+                "doi": doi,
+                "title": title,
+                "year": year,
+                "source_type": str(item.get("type") or "article"),
+            }
+        )
+        if len(samples) >= limit:
+            break
+    return samples
+
+
+def run_benchmark(fetcher: Any = None, polite_delay_sec: float = 0.12, live_limit: int = 5) -> dict[str, Any]:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     fn = fetcher or verifier._open_json
     results: list[dict[str, Any]] = []
@@ -78,6 +126,14 @@ def run_benchmark(fetcher: Any = None, polite_delay_sec: float = 0.12) -> dict[s
 
     now_utc = datetime.now(timezone.utc)
     today_cst = shanghai_date_str(now_utc)
+    live_cases = fetch_recent_open_works(fetcher=fn, limit=live_limit, today_cst=today_cst) if live_limit > 0 else []
+    live_results: list[dict[str, Any]] = []
+    for case in live_cases:
+        res = verifier.verify_reference(case, fetcher=fn, polite_delay_sec=polite_delay_sec)
+        res["source_type"] = case.get("source_type", "article")
+        live_results.append(res)
+    live_verified = sum(1 for r in live_results if r["verdict"] == "verified_doi_match")
+
     summary = {
         "date_cst": today_cst,
         "generated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -87,6 +143,10 @@ def run_benchmark(fetcher: Any = None, polite_delay_sec: float = 0.12) -> dict[s
         "tampered_caught": tamper_caught,
         "network_errors": net_errs,
         "benchmark_accuracy_pct": exact_acc,
+        "live_sampled_refs": len(live_results),
+        "live_verified_refs": live_verified,
+        "total_refs_checked": len(results) + len(live_results),
+        "live_sample_source": "openalex_recent_doi_works",
     }
     payload = {
         "schema_version": "citecheck-v1",
@@ -95,6 +155,7 @@ def run_benchmark(fetcher: Any = None, polite_delay_sec: float = 0.12) -> dict[s
         "summary": summary,
         "disclaimer": verifier.DISCLAIMER,
         "cases": results,
+        "live_samples": live_results,
     }
     LATEST_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 

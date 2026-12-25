@@ -39,6 +39,7 @@ def build_all() -> dict[str, Any]:
 
     s = latest.get("summary") or {}
     cases = latest.get("cases") or []
+    live_samples = latest.get("live_samples") or []
     rows_html = []
     for c in cases:
         v = str(c.get("verdict") or "")
@@ -52,6 +53,19 @@ def build_all() -> dict[str, Any]:
             f"<td>{html.escape(str(canon.get('title') or '-')[:56])} ({html.escape(str(canon.get('year') or '-'))})</td></tr>"
         )
     bench_rows = "\n".join(rows_html)
+    live_rows_html = []
+    for c in live_samples:
+        v = str(c.get("verdict") or "")
+        col = "#34d399" if v == "verified_doi_match" else "#fbbf24"
+        canon = c.get("canonical") or {}
+        live_rows_html.append(
+            f"<tr><td><code>{html.escape(str(c.get('cite_key') or ''))}</code></td>"
+            f"<td><code>{html.escape(str(c.get('claimed_doi') or '-'))}</code></td>"
+            f"<td>{html.escape(str(c.get('claimed_title') or '')[:64])}</td>"
+            f"<td><span style='color:{col};font-weight:600'>{html.escape(v)}</span></td>"
+            f"<td>{html.escape(str(canon.get('registry') or '-'))} ({html.escape(str(canon.get('year') or '-'))})</td></tr>"
+        )
+    live_rows = "\n".join(live_rows_html) or "<tr><td colspan='5' class='muted'>Pending next daily live OpenAlex sample.</td></tr>"
     built_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
@@ -89,8 +103,8 @@ def build_all() -> dict[str, Any]:
     <h1>CiteCheck (#26) — Deterministic DOI &amp; AI Hallucination Verifier</h1>
     <p class="muted">Paste BibTeX or raw references below. Runs 100% directly from your browser against public Crossref &amp; OpenAlex APIs — zero login, zero server upload, zero LLM guesswork.</p>
     <div class="kpi-row">
-      <div class="kpi"><strong>{s.get('benchmark_refs', 0)}</strong><span class="muted">Daily Benchmark Refs</span></div>
-      <div class="kpi"><strong>{s.get('verified_refs', 0)}</strong><span class="muted">Real DOIs Verified</span></div>
+      <div class="kpi"><strong>{s.get('benchmark_refs', 0)} + {s.get('live_sampled_refs', 0)}</strong><span class="muted">Benchmark + Live Sample</span></div>
+      <div class="kpi"><strong>{s.get('verified_refs', 0)} + {s.get('live_verified_refs', 0)}</strong><span class="muted">Real DOIs Verified</span></div>
       <div class="kpi"><strong>{s.get('fake_dois_caught', 0)} + {s.get('tampered_caught', 0)}</strong><span class="muted">Fake / Tampered Caught</span></div>
       <div class="kpi"><strong>{s.get('benchmark_accuracy_pct', 0)}%</strong><span class="muted">Detection Accuracy</span></div>
     </div>
@@ -117,6 +131,15 @@ def build_all() -> dict[str, Any]:
     <div style="overflow-x:auto">
       <table><thead><tr><th>Key</th><th>Claimed DOI</th><th>Claimed Title</th><th>Verdict</th><th>Canonical Registry Record</th></tr></thead>
       <tbody>{bench_rows}</tbody></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Daily Live Recent-Works Sample ({s.get('live_verified_refs', 0)}/{s.get('live_sampled_refs', 0)} Cross-Checked)</h2>
+    <p class="muted">Freshly published English articles/preprints dynamically sampled daily from OpenAlex and cross-checked against Crossref/OpenAlex registries.</p>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Key</th><th>DOI</th><th>Title</th><th>Verdict</th><th>Registry Match</th></tr></thead>
+      <tbody>{live_rows}</tbody></table>
     </div>
   </section>
 

@@ -105,6 +105,8 @@ def main() -> int:
         "c_fake_caught": cc.get("fake_dois_caught", 0),
         "c_tampered_caught": cc.get("tampered_caught", 0),
         "c_accuracy_pct": cc.get("benchmark_accuracy_pct", 0.0),
+        "c_live_sampled": cc.get("live_sampled_refs", 0),
+        "c_live_verified": cc.get("live_verified_refs", 0),
     }
     with METRICS_FILE.open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -113,7 +115,7 @@ def main() -> int:
         f"# CiteCheck（08 · #26）夜间运行日报（{date_str}）",
         "",
         f"- **运行状态**：`{status}`（耗时 `{total_sec}s`，`{row['steps_ok']} / {row['steps_total']}` PASS）",
-        f"- **核心指标**：基准文献 **{row['c_benchmark_refs']}** 篇 · 真实 DOI 核验 **{row['c_verified_refs']}** · 假 DOI 检出 **{row['c_fake_caught']}** · 篡改检出 **{row['c_tampered_caught']}** · 准确率 **{row['c_accuracy_pct']}%**",
+        f"- **核心指标**：基准文献 **{row['c_benchmark_refs']}** 篇 · 真实 DOI 核验 **{row['c_verified_refs']}** · 假 DOI 检出 **{row['c_fake_caught']}** · 篡改检出 **{row['c_tampered_caught']}** · 准确率 **{row['c_accuracy_pct']}%** · 每日动态抽样 **{row['c_live_verified']}/{row['c_live_sampled']}**",
         "",
         "| 步骤 | 结果 | 重试 | 耗时(s) | 备注 |",
         "| :--- | :---: | :---: | :---: | :--- |",
