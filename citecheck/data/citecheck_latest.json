@@ -1,10 +1,10 @@
 {
   "schema_version": "citecheck-v1",
-  "generated_at": "2026-12-26T17:08:53Z",
-  "date_cst": "2026-12-27",
+  "generated_at": "2026-12-27T17:09:55Z",
+  "date_cst": "2026-12-28",
   "summary": {
-    "date_cst": "2026-12-27",
-    "generated_at": "2026-12-26T17:08:53Z",
+    "date_cst": "2026-12-28",
+    "generated_at": "2026-12-27T17:09:55Z",
     "benchmark_refs": 20,
     "verified_refs": 14,
     "fake_dois_caught": 3,
@@ -473,116 +473,125 @@
   ],
   "live_samples": [
     {
-      "cite_key": "live_20261227_1",
-      "claimed_doi": "10.4254/wjh.125236",
-      "claimed_title": "Simple maneuver for suprahepatic vena cava anastomosis in rat liver transplantation",
-      "claimed_year": 2026,
-      "verdict": "verified_doi_match",
-      "title_similarity": 1.0,
-      "year_match": true,
-      "canonical": {
-        "registry": "crossref",
-        "doi": "10.4254/wjh.125236",
-        "title": "Simple maneuver for suprahepatic vena cava anastomosis in rat liver transplantation",
-        "year": 2026,
-        "authors": [
-          "Chen",
-          "Zhang",
-          "Chen",
-          "Zhou"
-        ],
-        "container": "World Journal of Hepatology"
-      },
-      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
-      "source_type": "article"
-    },
-    {
-      "cite_key": "live_20261227_2",
-      "claimed_doi": "10.36349/easjpbs.2025.v07i04.009",
-      "claimed_title": "The Role of Artificial Intelligence in Shaping Cognitive and Social Development among School-Going Children in Uttar Dinajpur District, West Bengal",
-      "claimed_year": 2026,
-      "verdict": "verified_doi_match",
-      "title_similarity": 1.0,
-      "year_match": true,
-      "canonical": {
-        "registry": "crossref",
-        "doi": "10.36349/easjpbs.2025.v07i04.009",
-        "title": "The Role of Artificial Intelligence in Shaping Cognitive and Social Development among School-Going Children in Uttar Dinajpur District, West Bengal",
-        "year": 2026,
-        "authors": [
-          "Biswas",
-          "Monim",
-          "Jaman"
-        ],
-        "container": "EAS Journal of Psychology and Behavioural Sciences"
-      },
-      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
-      "source_type": "article"
-    },
-    {
-      "cite_key": "live_20261227_3",
-      "claimed_doi": "10.47722/imrj.2001.73",
-      "claimed_title": "EXPLORING STUDENTS’ READINESS FOR METAVERSE INTEGRATION IN EDUCATION: A TECHNOLOGY ACCEPTANCE AND BEHAVIORAL INTENTION PERSPECTIVE",
-      "claimed_year": 2026,
-      "verdict": "verified_doi_match",
-      "title_similarity": 1.0,
-      "year_match": true,
-      "canonical": {
-        "registry": "crossref",
-        "doi": "10.47722/imrj.2001.73",
-        "title": "EXPLORING STUDENTS’ READINESS FOR METAVERSE INTEGRATION IN EDUCATION: A TECHNOLOGY ACCEPTANCE AND BEHAVIORAL INTENTION PERSPECTIVE",
-        "year": 2026,
-        "authors": [
-          "Mehboob",
-          "Fornasari"
-        ],
-        "container": "International Multidisciplinary Research Journal"
-      },
-      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
-      "source_type": "article"
-    },
-    {
-      "cite_key": "live_20261227_4",
-      "claimed_doi": "10.47722/imrj.2001.67",
-      "claimed_title": "BEYOND DETECTION: A HUMAN-CENTERED APPROACH TO INTEGRITY IN THE AGE OF GENAI",
-      "claimed_year": 2026,
-      "verdict": "verified_doi_match",
-      "title_similarity": 1.0,
-      "year_match": true,
-      "canonical": {
-        "registry": "crossref",
-        "doi": "10.47722/imrj.2001.67",
-        "title": "BEYOND DETECTION: A HUMAN-CENTERED APPROACH TO INTEGRITY IN THE AGE OF GENAI",
-        "year": 2026,
-        "authors": [
-          "Segreti",
-          "Tassis",
-          "Jang"
-        ],
-        "container": "International Multidisciplinary Research Journal"
-      },
-      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
-      "source_type": "article"
-    },
-    {
-      "cite_key": "live_20261227_5",
-      "claimed_doi": "10.5281/zenodo.21629722",
-      "claimed_title": "A Comparative Study of Narrative Techniques, Themes, and Cultural Representations in the Works of R.K. Narayan, Mulk Raj Anand, and Raja Rao",
+      "cite_key": "live_20261228_1",
+      "claimed_doi": "10.5281/zenodo.7895250",
+      "claimed_title": "Multivalent Antigen Display on Nanoparticles Diversifies B Cell Responses",
       "claimed_year": 2026,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "openalex",
-        "doi": "10.5281/zenodo.21629722",
-        "title": "A Comparative Study of Narrative Techniques, Themes, and Cultural Representations in the Works of R.K. Narayan, Mulk Raj Anand, and Raja Rao",
+        "doi": "10.5281/zenodo.7895250",
+        "title": "Multivalent Antigen Display on Nanoparticles Diversifies B Cell Responses",
         "year": 2026,
         "authors": [
-          "Alka"
+          "Ols",
+          "Lenart",
+          "Cerveira",
+          "Miranda",
+          "Brunette",
+          "Kochmann"
         ],
         "container": "Zenodo (CERN European Organization for Nuclear Research)"
       },
       "reason": "Exact DOI resolved in openalex (similarity=1.0).",
+      "source_type": "article"
+    },
+    {
+      "cite_key": "live_20261228_2",
+      "claimed_doi": "10.1108/qram-07-2025-0167",
+      "claimed_title": "Controlling the controllers: auditing regulatory performance",
+      "claimed_year": 2026,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1108/qram-07-2025-0167",
+        "title": "Controlling the controllers: auditing regulatory performance",
+        "year": 2026,
+        "authors": [
+          "Kringen",
+          "Engen"
+        ],
+        "container": "Qualitative Research in Accounting &amp; Management"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "source_type": "article"
+    },
+    {
+      "cite_key": "live_20261228_3",
+      "claimed_doi": "10.1051/m2an/2026106",
+      "claimed_title": "A structure-preserving scheme for computing effective diffusivity and anomalous diffusion phenomena of random flows",
+      "claimed_year": 2026,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1051/m2an/2026106",
+        "title": "A structure-preserving scheme for computing effective diffusivity and anomalous diffusion phenomena of random flows",
+        "year": 2026,
+        "authors": [
+          "Zhang",
+          "Wang",
+          "Xin",
+          "Zhang"
+        ],
+        "container": "ESAIM: Mathematical Modelling and Numerical Analysis"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "source_type": "article"
+    },
+    {
+      "cite_key": "live_20261228_4",
+      "claimed_doi": "10.1108/jadee-06-2025-0247",
+      "claimed_title": "Unveiling sustainability challenges in tropical apple farming: a multidimensional perspective from Batu City, Indonesia",
+      "claimed_year": 2026,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1108/jadee-06-2025-0247",
+        "title": "Unveiling sustainability challenges in tropical apple farming: a multidimensional perspective from Batu City, Indonesia",
+        "year": 2026,
+        "authors": [
+          "Hanif",
+          "Jamhari",
+          "Mulyo",
+          "Bakti",
+          "Mufidah",
+          "Fahmi"
+        ],
+        "container": "Journal of Agribusiness in Developing and Emerging Economies"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "source_type": "article"
+    },
+    {
+      "cite_key": "live_20261228_5",
+      "claimed_doi": "10.1108/sbm-05-2026-0157",
+      "claimed_title": "The differential effects of pay dispersion in highly competitive reward environments",
+      "claimed_year": 2026,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.1108/sbm-05-2026-0157",
+        "title": "The differential effects of pay dispersion in highly competitive reward environments",
+        "year": 2026,
+        "authors": [
+          "Neck",
+          "Neck",
+          "Houghton",
+          "Aicher"
+        ],
+        "container": "Sport, Business and Management: An International Journal"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     }
   ]
