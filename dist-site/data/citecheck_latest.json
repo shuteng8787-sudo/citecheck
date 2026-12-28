@@ -1,10 +1,10 @@
 {
   "schema_version": "citecheck-v1",
-  "generated_at": "2026-12-27T17:09:55Z",
-  "date_cst": "2026-12-28",
+  "generated_at": "2026-12-28T17:08:17Z",
+  "date_cst": "2026-12-29",
   "summary": {
-    "date_cst": "2026-12-28",
-    "generated_at": "2026-12-27T17:09:55Z",
+    "date_cst": "2026-12-29",
+    "generated_at": "2026-12-28T17:08:17Z",
     "benchmark_refs": 20,
     "verified_refs": 14,
     "fake_dois_caught": 3,
@@ -473,123 +473,120 @@
   ],
   "live_samples": [
     {
-      "cite_key": "live_20261228_1",
-      "claimed_doi": "10.5281/zenodo.7895250",
-      "claimed_title": "Multivalent Antigen Display on Nanoparticles Diversifies B Cell Responses",
+      "cite_key": "live_20261229_1",
+      "claimed_doi": "10.71454/pa.004.06.0309a",
+      "claimed_title": "Integrated Ecological Strategies for the Management of Fruit Flies (Bactrocera dorslis spp.) in Citrus Agroecosystems",
       "claimed_year": 2026,
       "verdict": "verified_doi_match",
-      "title_similarity": 1.0,
+      "title_similarity": 0.867,
       "year_match": true,
       "canonical": {
-        "registry": "openalex",
-        "doi": "10.5281/zenodo.7895250",
-        "title": "Multivalent Antigen Display on Nanoparticles Diversifies B Cell Responses",
+        "registry": "crossref",
+        "doi": "10.71454/pa.004.06.0309a",
+        "title": "Integrated Ecological Strategies for the Management of Fruit Flies (&lt;i&gt;Bactrocera dorslis&lt;/i&gt; spp.) in Citrus Agroecosystems",
         "year": 2026,
         "authors": [
-          "Ols",
-          "Lenart",
-          "Cerveira",
-          "Miranda",
-          "Brunette",
-          "Kochmann"
+          "Maqsood",
+          "Zahid",
+          "Usman",
+          "Sattar",
+          "Raza",
+          "Aslam"
         ],
-        "container": "Zenodo (CERN European Organization for Nuclear Research)"
+        "container": "Planta Animalia"
       },
-      "reason": "Exact DOI resolved in openalex (similarity=1.0).",
+      "reason": "Exact DOI resolved in crossref (similarity=0.867).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20261228_2",
-      "claimed_doi": "10.1108/qram-07-2025-0167",
-      "claimed_title": "Controlling the controllers: auditing regulatory performance",
+      "cite_key": "live_20261229_2",
+      "claimed_doi": "10.64243/jodigbi.01.5.16",
+      "claimed_title": "The Influence of User Experience and Interface Design Quality on User Satisfaction of FEB UNJ Students with Trust in the Shopee Platform",
       "claimed_year": 2026,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.1108/qram-07-2025-0167",
-        "title": "Controlling the controllers: auditing regulatory performance",
+        "doi": "10.64243/jodigbi.01.5.16",
+        "title": "The Influence of User Experience and Interface Design Quality on User Satisfaction of FEB UNJ Students with Trust in the Shopee Platform",
         "year": 2026,
         "authors": [
-          "Kringen",
-          "Engen"
+          "Siti Nurlaela",
+          "Afidah Nur Aslamah",
+          "Osly Usman",
+          "Ryna Parlyna"
         ],
-        "container": "Qualitative Research in Accounting &amp; Management"
-      },
-      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
-      "source_type": "article"
-    },
-    {
-      "cite_key": "live_20261228_3",
-      "claimed_doi": "10.1051/m2an/2026106",
-      "claimed_title": "A structure-preserving scheme for computing effective diffusivity and anomalous diffusion phenomena of random flows",
-      "claimed_year": 2026,
-      "verdict": "verified_doi_match",
-      "title_similarity": 1.0,
-      "year_match": true,
-      "canonical": {
-        "registry": "crossref",
-        "doi": "10.1051/m2an/2026106",
-        "title": "A structure-preserving scheme for computing effective diffusivity and anomalous diffusion phenomena of random flows",
-        "year": 2026,
-        "authors": [
-          "Zhang",
-          "Wang",
-          "Xin",
-          "Zhang"
-        ],
-        "container": "ESAIM: Mathematical Modelling and Numerical Analysis"
+        "container": "Journal of Digital Business and Global Economy"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20261228_4",
-      "claimed_doi": "10.1108/jadee-06-2025-0247",
-      "claimed_title": "Unveiling sustainability challenges in tropical apple farming: a multidimensional perspective from Batu City, Indonesia",
+      "cite_key": "live_20261229_3",
+      "claimed_doi": "10.59568/jasic-2025-6-2-01",
+      "claimed_title": "Knowledge, Attitude, and Practice Regarding Food Hygiene Standards among Somali-Owned Restaurants in Kansanga, Uganda",
       "claimed_year": 2026,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.1108/jadee-06-2025-0247",
-        "title": "Unveiling sustainability challenges in tropical apple farming: a multidimensional perspective from Batu City, Indonesia",
+        "doi": "10.59568/jasic-2025-6-2-01",
+        "title": "Knowledge, Attitude, and Practice Regarding Food Hygiene Standards among Somali-Owned Restaurants in Kansanga, Uganda",
         "year": 2026,
         "authors": [
-          "Hanif",
-          "Jamhari",
-          "Mulyo",
-          "Bakti",
-          "Mufidah",
-          "Fahmi"
+          "Said Abdirahman",
+          "Vaithiyalingam",
+          "Musse Farah"
         ],
-        "container": "Journal of Agribusiness in Developing and Emerging Economies"
+        "container": "Journal of Applied Science, Information and Computing"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20261228_5",
-      "claimed_doi": "10.1108/sbm-05-2026-0157",
-      "claimed_title": "The differential effects of pay dispersion in highly competitive reward environments",
+      "cite_key": "live_20261229_4",
+      "claimed_doi": "10.59568/jasic-2025-6-2-04",
+      "claimed_title": "Machine Learning for Job Matching, Skills Mapping and Labour Market Forecasting in e-Government Systems",
       "claimed_year": 2026,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.1108/sbm-05-2026-0157",
-        "title": "The differential effects of pay dispersion in highly competitive reward environments",
+        "doi": "10.59568/jasic-2025-6-2-04",
+        "title": "Machine Learning for Job Matching, Skills Mapping and Labour Market Forecasting in e-Government Systems",
         "year": 2026,
         "authors": [
-          "Neck",
-          "Neck",
-          "Houghton",
-          "Aicher"
+          "A. Mwakajinga",
+          "M. Wambura",
+          "H. Kisanga"
         ],
-        "container": "Sport, Business and Management: An International Journal"
+        "container": "Journal of Applied Science, Information and Computing"
+      },
+      "reason": "Exact DOI resolved in crossref (similarity=1.0).",
+      "source_type": "article"
+    },
+    {
+      "cite_key": "live_20261229_5",
+      "claimed_doi": "10.59568/jasic-2025-6-2-11",
+      "claimed_title": "Librarians’ information literacy and electronic information management on national development in the 21st century",
+      "claimed_year": 2026,
+      "verdict": "verified_doi_match",
+      "title_similarity": 1.0,
+      "year_match": true,
+      "canonical": {
+        "registry": "crossref",
+        "doi": "10.59568/jasic-2025-6-2-11",
+        "title": "Librarians’ information literacy and electronic information management on national development in the 21st century",
+        "year": 2026,
+        "authors": [
+          "Sunmade Gbotosho",
+          "Ayanlola Atanda",
+          "Adeola Olukayode"
+        ],
+        "container": "Journal of Applied Science, Information and Computing"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
