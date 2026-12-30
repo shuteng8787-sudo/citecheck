@@ -1,10 +1,10 @@
 {
   "schema_version": "citecheck-v1",
-  "generated_at": "2026-12-29T17:16:06Z",
-  "date_cst": "2026-12-30",
+  "generated_at": "2026-12-30T17:14:33Z",
+  "date_cst": "2026-12-31",
   "summary": {
-    "date_cst": "2026-12-30",
-    "generated_at": "2026-12-29T17:16:06Z",
+    "date_cst": "2026-12-31",
+    "generated_at": "2026-12-30T17:14:33Z",
     "benchmark_refs": 20,
     "verified_refs": 14,
     "fake_dois_caught": 3,
@@ -473,118 +473,109 @@
   ],
   "live_samples": [
     {
-      "cite_key": "live_20261230_1",
-      "claimed_doi": "10.35429/ejrs.2022.15.8.1.7",
-      "claimed_title": "Prevalence and severity of depression in older adults",
+      "cite_key": "live_20261231_1",
+      "claimed_doi": "10.66563/wy42y036",
+      "claimed_title": "Capacity Utilization: The Forgotten Secret in Trading Out Poverty",
       "claimed_year": 2026,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.35429/ejrs.2022.15.8.1.7",
-        "title": "Prevalence and severity of depression in older adults",
+        "doi": "10.66563/wy42y036",
+        "title": "Capacity Utilization: The Forgotten Secret in Trading Out Poverty",
         "year": 2026,
         "authors": [
-          "SARABIA-ALCOCER",
-          "LÓPEZ-GUTIÉRREZ",
-          "AKÉ-CANCHÉ"
+          "Iraki"
         ],
-        "container": "ECORFAN Journal Republic of El Salvador"
+        "container": "DBA Africa Management Review"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20261230_2",
-      "claimed_doi": "10.24818/jamis.2026.04006",
-      "claimed_title": "Earnings disaggregation and the prediction of future cash flows: Evidence from the MENA region",
+      "cite_key": "live_20261231_2",
+      "claimed_doi": "10.59588/2350-8329.1628",
+      "claimed_title": "Term at Risk Estimation: Results for the Philippines",
       "claimed_year": 2026,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.24818/jamis.2026.04006",
-        "title": "Earnings disaggregation and the prediction of future cash flows: Evidence from the MENA region",
+        "doi": "10.59588/2350-8329.1628",
+        "title": "Term at Risk Estimation: Results for the Philippines",
         "year": 2026,
         "authors": [
-          "Hamza",
-          "Guermat",
-          "Misirlioglu",
-          "Yukselturk"
+          "Eloriaga"
         ],
-        "container": "Accounting and Management Information Systems"
+        "container": "Asia-Pacific Social Science Review"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20261230_3",
-      "claimed_doi": "10.36325/ghjec.v21i4.21522.",
-      "claimed_title": "Measuring banking performance using the balanced scorecard(Applied research on the National Bank of Iraq)",
+      "cite_key": "live_20261231_3",
+      "claimed_doi": "10.65908/gja.2026.8375.1020",
+      "claimed_title": "Kissing Number of Codes: A Survey",
       "claimed_year": 2026,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.36325/ghjec.v21i4.21522.",
-        "title": "Measuring banking performance using the balanced scorecard(Applied research on the National Bank of Iraq)",
+        "doi": "10.65908/gja.2026.8375.1020",
+        "title": "Kissing Number of Codes: A Survey",
         "year": 2026,
         "authors": [
-          "Ridha"
+          "Liu",
+          "Cheng",
+          "Rioul",
+          "Guilley",
+          "Solé"
         ],
-        "container": "Al-Ghary Journal of Economic and Administrative Sciences"
+        "container": "Galois  Journal of Algebra"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20261230_4",
-      "claimed_doi": "10.26677/tr1010.2025.1616",
-      "claimed_title": "Meta Analysis of Technical Efficiency Studies in HealthcareSystems",
+      "cite_key": "live_20261231_4",
+      "claimed_doi": "10.1108/rcf-06-2026-0019",
+      "claimed_title": "Firm complexity and dividend policy: evidence from corporate payout decisions",
       "claimed_year": 2026,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.26677/tr1010.2025.1616",
-        "title": "Meta Analysis of Technical Efficiency Studies in HealthcareSystems",
+        "doi": "10.1108/rcf-06-2026-0019",
+        "title": "Firm complexity and dividend policy: evidence from corporate payout decisions",
         "year": 2026,
         "authors": [
-          "BİÇER",
-          "ARAS",
-          "SELVİ SARIGÜL"
+          "Chowdhury",
+          "Doukas"
         ],
-        "container": "Turk Turizm Arastirmalari Dergisi"
+        "container": "Review of Corporate Finance"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20261230_5",
-      "claimed_doi": "10.71454/pa.004.06.0309",
-      "claimed_title": "Antileishmanial and Antibacterial Activities of Aminobenzothiazole Sulfonamides",
+      "cite_key": "live_20261231_5",
+      "claimed_doi": "10.3998/ergo.10324",
+      "claimed_title": "Title Pending 10324",
       "claimed_year": 2026,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.71454/pa.004.06.0309",
-        "title": "Antileishmanial and Antibacterial Activities of Aminobenzothiazole Sulfonamides",
+        "doi": "10.3998/ergo.10324",
+        "title": "Title Pending 10324",
         "year": 2026,
-        "authors": [
-          "Khair-ul-Bariyah",
-          "Khan",
-          "Khan",
-          "Arshad",
-          "Ahmed",
-          "Sharif"
-        ],
-        "container": "Planta Animalia"
+        "authors": [],
+        "container": "Ergo an Open Access Journal of Philosophy"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
