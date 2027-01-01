@@ -116,5 +116,19 @@
     "live_verified_refs": 5,
     "total_refs_checked": 25,
     "live_sample_source": "openalex_recent_doi_works"
+  },
+  {
+    "date_cst": "2027-01-02",
+    "generated_at": "2027-01-01T17:09:44Z",
+    "benchmark_refs": 20,
+    "verified_refs": 14,
+    "fake_dois_caught": 3,
+    "tampered_caught": 3,
+    "network_errors": 0,
+    "benchmark_accuracy_pct": 100.0,
+    "live_sampled_refs": 5,
+    "live_verified_refs": 5,
+    "total_refs_checked": 25,
+    "live_sample_source": "openalex_recent_doi_works"
   }
 ]

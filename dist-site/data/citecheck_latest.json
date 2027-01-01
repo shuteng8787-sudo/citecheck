@@ -1,10 +1,10 @@
 {
   "schema_version": "citecheck-v1",
-  "generated_at": "2026-12-31T17:11:53Z",
-  "date_cst": "2027-01-01",
+  "generated_at": "2027-01-01T17:09:44Z",
+  "date_cst": "2027-01-02",
   "summary": {
-    "date_cst": "2027-01-01",
-    "generated_at": "2026-12-31T17:11:53Z",
+    "date_cst": "2027-01-02",
+    "generated_at": "2027-01-01T17:09:44Z",
     "benchmark_refs": 20,
     "verified_refs": 14,
     "fake_dois_caught": 3,
@@ -473,111 +473,127 @@
   ],
   "live_samples": [
     {
-      "cite_key": "live_20270101_1",
-      "claimed_doi": "10.54946/wilm.12297",
-      "claimed_title": "Necessary and Sufficient No-Arbitrage Conditions for the SSVI/S3 Volatility Curve",
+      "cite_key": "live_20270102_1",
+      "claimed_doi": "10.67790/rbciamb.027.3176",
+      "claimed_title": "Anthropogenic marine litter at the Maracá-Jipioca Ecological Station, Brazilian Amazon coast",
       "claimed_year": 2027,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.54946/wilm.12297",
-        "title": "Necessary and Sufficient No-Arbitrage Conditions for the SSVI/S3 Volatility Curve",
+        "doi": "10.67790/rbciamb.027.3176",
+        "title": "Anthropogenic marine litter at the Maracá-Jipioca Ecological Station, Brazilian Amazon coast",
         "year": 2027,
         "authors": [
-          "Klassen"
+          "Santos",
+          "Machado",
+          "Magalhães",
+          "Pardal",
+          "Miranda"
         ],
-        "container": "Wilmott"
+        "container": "Revista Brasileira de Ciências Ambientais"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20270101_2",
-      "claimed_doi": "10.5705/ss.202024.0268",
-      "claimed_title": "Asymptotic Normality of Robust Risk Minimizers",
+      "cite_key": "live_20270102_2",
+      "claimed_doi": "10.22409/05vfy618",
+      "claimed_title": "RESSONÂNCIA MAGNÉTICA E TOMOGRAFIA COMPUTADORIZADA DE FEIXE CÔNICO PARA O DIAGNÓSTICO DIFERENCIAL ENTRE CISTOS E GRANULOMAS PERIAPICAIS: REVISÃO INTEGRATIVA",
       "claimed_year": 2027,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.5705/ss.202024.0268",
-        "title": "Asymptotic Normality of Robust Risk Minimizers",
+        "doi": "10.22409/05vfy618",
+        "title": "RESSONÂNCIA MAGNÉTICA E TOMOGRAFIA COMPUTADORIZADA DE FEIXE CÔNICO PARA O DIAGNÓSTICO DIFERENCIAL ENTRE CISTOS E GRANULOMAS PERIAPICAIS: REVISÃO INTEGRATIVA",
         "year": 2027,
         "authors": [
-          "Minsker"
+          "Pereira Júnior",
+          "Mateus",
+          "Tobias",
+          "Rodrigues",
+          "Pereira"
         ],
-        "container": "Statistica Sinica"
+        "container": "Revista Fluminense de Odontologia"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20270101_3",
-      "claimed_doi": "10.5705/ss.202022.0397",
-      "claimed_title": "Localizing Multivariate CAViaR",
+      "cite_key": "live_20270102_3",
+      "claimed_doi": "10.22409/qhxey131",
+      "claimed_title": "POLÍMERO PEEK COMO ALTERNATIVA NA RETENÇÃO INTRARRADICULAR: UMA REVISÃO INTEGRATIVA DE LITERATURA",
       "claimed_year": 2027,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.5705/ss.202022.0397",
-        "title": "Localizing Multivariate CAViaR",
+        "doi": "10.22409/qhxey131",
+        "title": "POLÍMERO PEEK COMO ALTERNATIVA NA RETENÇÃO INTRARRADICULAR: UMA REVISÃO INTEGRATIVA DE LITERATURA",
         "year": 2027,
         "authors": [
-          "Xu",
-          "Klochkov",
-          "Chen",
-          "Härdle"
+          "Generoso",
+          "Moreira",
+          "Helfenstein",
+          "Marchi"
         ],
-        "container": "Statistica Sinica"
+        "container": "Revista Fluminense de Odontologia"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20270101_4",
-      "claimed_doi": "10.14231/ag-2027-003",
-      "claimed_title": "ACC for foliated log canonical thresholds",
+      "cite_key": "live_20270102_4",
+      "claimed_doi": "10.22409/t1etv978",
+      "claimed_title": "PREVALÊNCIA DA DISCREPÂNCIA DE BOLTON EM PACIENTES DA CLÍNICA DE ORTODONTIA DA UNIVERSIDADE FEDERAL FLUMINENSE",
       "claimed_year": 2027,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.14231/ag-2027-003",
-        "title": "ACC for foliated log canonical thresholds",
+        "doi": "10.22409/t1etv978",
+        "title": "PREVALÊNCIA DA DISCREPÂNCIA DE BOLTON EM PACIENTES DA CLÍNICA DE ORTODONTIA DA UNIVERSIDADE FEDERAL FLUMINENSE",
         "year": 2027,
         "authors": [
-          "Chen"
+          "Rosa",
+          "Magalhães",
+          "Feiten",
+          "Vieira",
+          "Vilella",
+          "Vilella"
         ],
-        "container": "Algebraic Geometry"
+        "container": "Revista Fluminense de Odontologia"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
     },
     {
-      "cite_key": "live_20270101_5",
-      "claimed_doi": "10.14231/ag-2027-004",
-      "claimed_title": "Positivity of tangent sheaves of projective varieties: The structure of MRC fibrations",
+      "cite_key": "live_20270102_5",
+      "claimed_doi": "10.22409/m710z953",
+      "claimed_title": "TRATAMENTO CIRÚRGICO E REGENERATIVO DE CISTO PERIAPICAL APÓS REINTERVENÇÃO ENDODÔNTICA: RELATO DE CASO",
       "claimed_year": 2027,
       "verdict": "verified_doi_match",
       "title_similarity": 1.0,
       "year_match": true,
       "canonical": {
         "registry": "crossref",
-        "doi": "10.14231/ag-2027-004",
-        "title": "Positivity of tangent sheaves of projective varieties: The structure of MRC fibrations",
+        "doi": "10.22409/m710z953",
+        "title": "TRATAMENTO CIRÚRGICO E REGENERATIVO DE CISTO PERIAPICAL APÓS REINTERVENÇÃO ENDODÔNTICA: RELATO DE CASO",
         "year": 2027,
         "authors": [
-          "Iwai",
-          "Matsumura",
-          "Zhong"
+          "Nunes",
+          "Bernardino",
+          "Santos",
+          "Osborne",
+          "Hanan",
+          "Junior"
         ],
-        "container": "Algebraic Geometry"
+        "container": "Revista Fluminense de Odontologia"
       },
       "reason": "Exact DOI resolved in crossref (similarity=1.0).",
       "source_type": "article"
