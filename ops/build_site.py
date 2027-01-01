@@ -67,7 +67,38 @@ def build_all() -> dict[str, Any]:
         )
     live_rows = "\n".join(live_rows_html) or "<tr><td colspan='5' class='muted'>Pending next daily live OpenAlex sample.</td></tr>"
     built_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    built_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    json_ld = json.dumps(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "CiteCheck",
+                "url": f"{BASE_URL}/",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "Web Browser",
+                "license": "https://opensource.org/licenses/MIT",
+                "description": "Zero-login browser-local BibTeX and DOI reference verifier checking Crossref, OpenAlex, and PubMed.",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "Dataset",
+                "name": "CiteCheck Open-Science DOI & AI Hallucination Detection Benchmark",
+                "description": "Daily open-science benchmark verifying authentic DOIs and catching fabricated DOIs or tampered titles/years against Crossref and OpenAlex. Auxiliary lookup only.",
+                "url": f"{BASE_URL}/",
+                "license": "https://opensource.org/licenses/MIT",
+                "dateModified": built_iso,
+                "creator": {"@type": "Organization", "name": "CiteCheck"},
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{BASE_URL}/api/v1/latest.json"},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{BASE_URL}/data/citecheck_latest.json"},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{BASE_URL}/data/benchmark_history.json"},
+                ],
+            },
+        ],
+        ensure_ascii=False,
+    )
 
     index_html = f"""<!doctype html>
 <html lang="en">
@@ -80,6 +111,7 @@ def build_all() -> dict[str, Any]:
 <meta property="og:description" content="Catch fabricated DOIs and altered titles in 10 seconds directly against Crossref &amp; OpenAlex public registries." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{BASE_URL}/" />
+<script type="application/ld+json">{json_ld}</script>
 <style>
   :root{{--bg:#0b1120;--card:#151f32;--border:#293752;--text:#e5edf7;--muted:#93a4bd;--accent:#38bdf8;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;}}
   *{{box-sizing:border-box}} body{{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}}
@@ -253,11 +285,34 @@ loadSample();
 </html>
 """
     (DIST_DIR / "index.html").write_text(index_html, encoding="utf-8")
+    api_dir = DIST_DIR / "api" / "v1"
+    api_dir.mkdir(parents=True, exist_ok=True)
+    (api_dir / "latest.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "project": "CiteCheck",
+                "generated_at": built_iso,
+                "license": "MIT",
+                "attributions": "Crossref REST API, OpenAlex, and PubMed E-utilities public metadata.",
+                "disclaimer": "Auxiliary reference verification using public Crossref/OpenAlex/PubMed metadata; authors remain solely responsible for academic integrity and citation accuracy.",
+                "summary": s,
+                "endpoints": {
+                    "benchmark_latest": f"{BASE_URL}/data/citecheck_latest.json",
+                    "benchmark_history": f"{BASE_URL}/data/benchmark_history.json",
+                },
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     (DIST_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
     (DIST_DIR / "llms.txt").write_text(
         f"# CiteCheck (08 · #26 · Layer-1 Sandbox)\n"
         f"> Deterministic academic citation & real DOI verifier checking Crossref, OpenAlex, and PubMed to detect AI-hallucinated references.\n\n"
         f"- Web Tool: {BASE_URL}/\n"
+        f"- Static API v1 Snapshot: {BASE_URL}/api/v1/latest.json\n"
         f"- Benchmark JSON: {BASE_URL}/data/citecheck_latest.json\n"
         f"- History JSON: {BASE_URL}/data/benchmark_history.json\n",
         encoding="utf-8",

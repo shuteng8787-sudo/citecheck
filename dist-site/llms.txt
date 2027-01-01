@@ -2,5 +2,6 @@
 > Deterministic academic citation & real DOI verifier checking Crossref, OpenAlex, and PubMed to detect AI-hallucinated references.
 
 - Web Tool: https://shuteng8787-sudo.github.io/citecheck/
+- Static API v1 Snapshot: https://shuteng8787-sudo.github.io/citecheck/api/v1/latest.json
 - Benchmark JSON: https://shuteng8787-sudo.github.io/citecheck/data/citecheck_latest.json
 - History JSON: https://shuteng8787-sudo.github.io/citecheck/data/benchmark_history.json
